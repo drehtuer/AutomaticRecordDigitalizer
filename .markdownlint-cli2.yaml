@@ -16,5 +16,7 @@ globs:
   - "**/*.md"
 ignores:
   - node_modules/
+  # The devcontainer's virtual environment; its packages ship Markdown of their own.
+  - .venv/
   - .git/
   - _site/

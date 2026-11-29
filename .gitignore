@@ -9,3 +9,6 @@ _site/
 
 # Node
 node_modules/
+
+# Python virtual environment, created by .devcontainer/setup.sh
+.venv/
