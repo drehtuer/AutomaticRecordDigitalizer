@@ -54,7 +54,7 @@
       rangeStrategy: 'bump',
       semanticCommitType: 'cad',
       prBodyNotes: [
-        'The hash lock is not updated by Renovate. Recompile it on this branch before merging, in the devcontainer (about 25 minutes cold, see `.claude/CLAUDE.md`):\n\n```sh\nuvx --python 3.12 --from pip-tools pip-compile --generate-hashes --allow-unsafe \\\n  --pip-args "--only-binary :all:" --output-file cad/requirements.txt cad/requirements.in\n```',
+        'The hash lock is not updated by Renovate. Recompile it on this branch before merging, in the devcontainer (about 25 minutes cold, see `.claude/CLAUDE.md`):\n\n```sh\nuvx --no-build --python 3.12 --from pip-tools pip-compile --generate-hashes --allow-unsafe \\\n  --pip-args "--only-binary :all:" --output-file cad/requirements.txt cad/requirements.in\n```',
       ],
     },
     // concept-model.html loads three.js from cdnjs. The page is the concept

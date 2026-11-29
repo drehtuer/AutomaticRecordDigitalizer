@@ -80,7 +80,7 @@ devcontainer, uv provides pip-tools and Python 3.12 without installing anything;
 sits in the container and is gone when it is rebuilt:
 
 ```sh
-uvx --python 3.12 --from pip-tools pip-compile --generate-hashes --allow-unsafe \
+uvx --no-build --python 3.12 --from pip-tools pip-compile --generate-hashes --allow-unsafe \
   --pip-args "--only-binary :all:" --output-file cad/requirements.txt cad/requirements.in
 ```
 

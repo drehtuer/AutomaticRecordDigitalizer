@@ -30,7 +30,8 @@ jobs:
 
       # The version .devcontainer/setup.sh installs.
       - name: Lint
-        run: uvx --python 3.12 ruff@0.16.6 check --output-format=github .
+        # --no-build: wheels only, so no setup script runs, as everywhere else here.
+        run: uvx --no-build --python 3.12 ruff@0.16.6 check --output-format=github .
 
   markdown:
     name: markdownlint
