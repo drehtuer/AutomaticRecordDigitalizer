@@ -1,0 +1,90 @@
+// Renovate keeps the pinned versions in CI, the devcontainer and the CAD
+// requirements current. Its pull requests run the same checks as any other.
+//
+// It took over from Dependabot's version updates and covers the same three
+// things. Dependabot alerts and security updates are repository settings, not
+// this file.
+{
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  extends: ['config:recommended'],
+
+  // Monday morning, as before. The window is six hours wide because the hosted
+  // Renovate app only gets to a repository every few hours; a narrower one can
+  // be missed entirely.
+  timezone: 'Europe/Berlin',
+  schedule: ['* 0-5 * * 1'],
+
+  // The subjects keep the prefixes the history already uses (`ci: bump ...`),
+  // set per ecosystem below. No scope: `ci:`, not `ci(deps):`.
+  semanticCommits: 'enabled',
+  semanticCommitScope: null,
+  prConcurrentLimit: 5,
+
+  // CadQuery: cad/requirements.in names it, cad/requirements.txt is the hash
+  // lock compiled from it. Renovate's pip-compile manager would rerun the lock's
+  // header command, but it refuses `--pip-args`, which the lock needs for its
+  // wheels-only resolve. So Renovate watches the .in file only, and the lock is
+  // recompiled by hand on the pull request (the note below says how). Bumping
+  // single lines of the lock in place would leave its transitive pins behind.
+  pip_requirements: {
+    managerFilePatterns: ['/(^|/)cad/requirements\\.in$/'],
+  },
+
+  packageRules: [
+    // The actions pinned in .github/workflows/: one pull request for all of them.
+    {
+      matchManagers: ['github-actions'],
+      groupName: 'actions',
+      semanticCommitType: 'ci',
+    },
+    // Generated and kept by ansible-github. A bump here is reverted on the next
+    // playbook run; the action versions are raised in its template instead.
+    {
+      matchFileNames: ['.github/workflows/claude-review.yml'],
+      enabled: false,
+    },
+    {
+      matchFileNames: ['cad/requirements.txt'],
+      enabled: false,
+    },
+    // `>=2.8.0` is satisfied by every later release, so the floor is raised
+    // (`bump`), as Dependabot did; otherwise no pull request would ever open.
+    {
+      matchFileNames: ['cad/requirements.in'],
+      rangeStrategy: 'bump',
+      semanticCommitType: 'cad',
+      prBodyNotes: [
+        'The hash lock is not updated by Renovate. Recompile it on this branch before merging (about 25 minutes cold, see `.claude/CLAUDE.md`):\n\n```sh\npip-compile --generate-hashes --allow-unsafe --pip-args "--only-binary :all:" \\\n  --output-file cad/requirements.txt cad/requirements.in\n```',
+      ],
+    },
+    // The base image and the features in .devcontainer/devcontainer.json.
+    {
+      matchManagers: ['devcontainer'],
+      semanticCommitType: 'devcontainer',
+    },
+    // Renovate also reads the interpreter versions handed to setup-python and
+    // setup-node, and the Node version given to the devcontainer feature.
+    // Dependabot never proposed those, and they are not free to move: the CAD
+    // lock is compiled for Python 3.12, and the Node version is the one
+    // markdownlint is run with locally and in CI. They are raised by hand,
+    // together with the lock.
+    {
+      matchManagers: ['github-actions'],
+      matchDepTypes: ['uses-with'],
+      enabled: false,
+    },
+    {
+      matchManagers: ['devcontainer'],
+      matchDatasources: ['node-version'],
+      enabled: false,
+    },
+    // concept-model.html loads three.js from cdnjs. The page is the concept
+    // phase's model and is read for the sequence, not kept in step with the CAD;
+    // three.js breaks its API between 0.x releases, and its fallback to r128 sits
+    // in an onerror string no update would touch. It stays as written.
+    {
+      matchManagers: ['html'],
+      enabled: false,
+    },
+  ],
+}

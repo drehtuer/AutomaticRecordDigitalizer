@@ -51,8 +51,12 @@ gates the pull request:
 docker run --rm -v "$PWD":/w -w /w node:22-slim npx --yes markdownlint-cli2@0.23.2
 ```
 
-Dependabot (`.github/dependabot.yml`) keeps the actions, the CAD requirements and the devcontainer
-image current; its pull requests run the same three checks.
+Renovate (`renovate.json5`) keeps the actions, the CAD requirements and the devcontainer image
+current, on Monday mornings; its pull requests run the same checks as any other, and the Dependency
+Dashboard issue lists what is pending. It does not move the Python and Node versions, which are
+raised by hand. A CadQuery pull request changes `requirements.in` only: Renovate cannot rerun this
+lock's compile command, so recompile the lock (below) on its branch before merging. Dependabot is
+left only for security updates, a repository setting.
 
 `cad/requirements.in` names what the CAD needs and `cad/requirements.txt` is the lock compiled from
 it, every package pinned with its hashes, for Python 3.12 on Linux. CI and the devcontainer install

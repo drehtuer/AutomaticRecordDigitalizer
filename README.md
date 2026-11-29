@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/drehtuer/AutomaticRecordDigitalizer/actions/workflows/ci.yml/badge.svg)](https://github.com/drehtuer/AutomaticRecordDigitalizer/actions/workflows/ci.yml)
 [![Documentation](https://github.com/drehtuer/AutomaticRecordDigitalizer/actions/workflows/documentation.yml/badge.svg)](https://github.com/drehtuer/AutomaticRecordDigitalizer/actions/workflows/documentation.yml)
-[![Dependabot Updates](https://github.com/drehtuer/AutomaticRecordDigitalizer/actions/workflows/dependabot/dependabot-updates/badge.svg)](https://github.com/drehtuer/AutomaticRecordDigitalizer/actions/workflows/dependabot/dependabot-updates)
+[![Renovate](https://img.shields.io/badge/renovate-enabled-brightgreen?logo=renovatebot)](renovate.json5)
 [![License: GPL-2.0](https://img.shields.io/github/license/drehtuer/AutomaticRecordDigitalizer)](https://github.com/drehtuer/AutomaticRecordDigitalizer/blob/main/LICENSE)
 
 A DIY machine that digitises a vinyl record collection unattended: it takes a record from a magazine, puts it on a Technics-style turntable (an Omnitronic DD 3120), cues the stylus, records the side, flips the record, records the other side, and puts it back — 10 to 20 records per eight-hour run, a full 24-slot magazine over a weekend, with a photo of both labels for the tags. Records are brushed by hand before they go into the magazine.
