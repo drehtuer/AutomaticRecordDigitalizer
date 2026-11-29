@@ -42,19 +42,32 @@ npx --yes markdownlint-cli2@0.23.2   # Markdown, configured in .markdownlint-cli
 python -m cad.check_collisions       # the full cycle, exit 1 on any intersection
 ```
 
-markdownlint-cli2 0.23.2 needs Node 22. On a machine with an older Node, `npx` silently falls
-back to nothing useful and an older pinned version lints against a smaller ruleset, which passes
-locally and then fails in CI. Run it in a container instead, so the check matches the one that
-gates the pull request:
+Run them in the devcontainer, which is the container CI runs them in: the shared `python` build
+container from [BuildContainers](https://github.com/drehtuer/BuildContainers), plus the
+OpenCascade libraries in `.devcontainer/Dockerfile`. CI runs ruff and markdownlint in the shared
+image and the collision check in the devcontainer itself (`devcontainers/ci`), so a red check
+reproduces locally. From the host, without opening an editor in it, use the
+[devcontainer CLI](https://github.com/drehtuer/BuildContainers#building-from-the-host):
 
 ```sh
-docker run --rm -v "$PWD":/w -w /w node:22-slim npx --yes markdownlint-cli2@0.23.2
+devcontainer up   --workspace-folder .
+devcontainer exec --workspace-folder . python -m cad.check_collisions
 ```
 
-Renovate (`renovate.json5`) keeps the actions, the CAD requirements and the devcontainer image
+The container runs as `builder`, with no sudo; a system package it lacks goes into
+`.devcontainer/Dockerfile`, not into a running container. `.devcontainer/setup.sh` puts
+CadQuery and ruff into `.venv` (Python 3.12 from uv, packages from the shared `uv-cache`
+volume) and markdownlint-cli2 into `~/.local`; both are on the `PATH`. markdownlint-cli2
+0.23.2 needs Node 22 or later; the image has Node 26. On a host with an older Node, `npx`
+silently falls back to an older version that lints against a smaller ruleset, which passes
+locally and then fails in CI, which is one more reason to run it in the container.
+
+Renovate (`renovate.json5`) keeps the actions, the CAD requirements and the build container
 current, on Monday mornings; its pull requests run the same checks as any other, and the Dependency
-Dashboard issue lists what is pending. It does not move the Python and Node versions, which are
-raised by hand. A CadQuery pull request changes `requirements.in` only: Renovate cannot rerun this
+Dashboard issue lists what is pending. The build container's digest sits in
+`.devcontainer/Dockerfile` and in `ci.yml`, and one pull request moves all of them; the image is
+rebuilt weekly with Ubuntu's security updates. Python 3.12 is pinned by `setup.sh`, ci.yml and the
+lock, and raised by hand, together with the lock. A CadQuery pull request changes `requirements.in` only: Renovate cannot rerun this
 lock's compile command, so recompile the lock (below) on its branch before merging. Dependabot is
 left only for security updates, a repository setting.
 
@@ -62,11 +75,13 @@ left only for security updates, a repository setting.
 it, every package pinned with its hashes, for Python 3.12 on Linux. CI and the devcontainer install
 it wheels only, so no package's setup script runs. After changing `requirements.in`, recompile it
 with pip-tools from the repository root. It hashes every platform's wheel of the large packages, so
-a first run takes about 25 minutes and fills some 15 GB of `~/.cache/pip-tools`:
+a first run takes about 25 minutes and fills some 15 GB of `~/.cache/pip-tools`. In the
+devcontainer, uv provides pip-tools and Python 3.12 without installing anything; the cache then
+sits in the container and is gone when it is rebuilt:
 
 ```sh
-pip-compile --generate-hashes --allow-unsafe --pip-args "--only-binary :all:" \
-  --output-file cad/requirements.txt cad/requirements.in
+uvx --python 3.12 --from pip-tools pip-compile --generate-hashes --allow-unsafe \
+  --pip-args "--only-binary :all:" --output-file cad/requirements.txt cad/requirements.in
 ```
 
 CI also runs the SonarCloud scan, configured in `sonar-project.properties`, with the `SONAR_TOKEN`
@@ -110,7 +125,8 @@ reported; CI runs it too, so a change that makes the machine hit itself cannot b
 sweep runs the whole cycle with a 12" record and the size-dependent poses with a 10" and a 7",
 takes about three minutes, and currently reports 1301 samples with 0 collisions.
 
-The devcontainer (`.devcontainer/`) has CadQuery, ruff and markdownlint-cli2 installed.
+The devcontainer (`.devcontainer/`) has CadQuery, ruff and markdownlint-cli2 installed; see
+*Checks* for what it is built from.
 
 ## Documentation site
 

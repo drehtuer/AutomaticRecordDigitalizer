@@ -1,4 +1,4 @@
-// Renovate keeps the pinned versions in CI, the devcontainer and the CAD
+// Renovate keeps the pinned versions in CI, the build container and the CAD
 // requirements current. Its pull requests run the same checks as any other.
 //
 // It took over from Dependabot's version updates and covers the same three
@@ -54,29 +54,8 @@
       rangeStrategy: 'bump',
       semanticCommitType: 'cad',
       prBodyNotes: [
-        'The hash lock is not updated by Renovate. Recompile it on this branch before merging (about 25 minutes cold, see `.claude/CLAUDE.md`):\n\n```sh\npip-compile --generate-hashes --allow-unsafe --pip-args "--only-binary :all:" \\\n  --output-file cad/requirements.txt cad/requirements.in\n```',
+        'The hash lock is not updated by Renovate. Recompile it on this branch before merging, in the devcontainer (about 25 minutes cold, see `.claude/CLAUDE.md`):\n\n```sh\nuvx --python 3.12 --from pip-tools pip-compile --generate-hashes --allow-unsafe \\\n  --pip-args "--only-binary :all:" --output-file cad/requirements.txt cad/requirements.in\n```',
       ],
-    },
-    // The base image and the features in .devcontainer/devcontainer.json.
-    {
-      matchManagers: ['devcontainer'],
-      semanticCommitType: 'devcontainer',
-    },
-    // Renovate also reads the interpreter versions handed to setup-python and
-    // setup-node, and the Node version given to the devcontainer feature.
-    // Dependabot never proposed those, and they are not free to move: the CAD
-    // lock is compiled for Python 3.12, and the Node version is the one
-    // markdownlint is run with locally and in CI. They are raised by hand,
-    // together with the lock.
-    {
-      matchManagers: ['github-actions'],
-      matchDepTypes: ['uses-with'],
-      enabled: false,
-    },
-    {
-      matchManagers: ['devcontainer'],
-      matchDatasources: ['node-version'],
-      enabled: false,
     },
     // concept-model.html loads three.js from cdnjs. The page is the concept
     // phase's model and is read for the sequence, not kept in step with the CAD;
@@ -85,6 +64,18 @@
     {
       matchManagers: ['html'],
       enabled: false,
+    },
+    // The shared build container, pinned by digest in .devcontainer/Dockerfile
+    // and in the container jobs of ci.yml. One pull request moves every place
+    // at once, so CI and the devcontainer never run different images. Last,
+    // so that the actions group above does not claim the workflow copies.
+    // github.com/drehtuer/BuildContainers rebuilds it weekly; the digest is
+    // the only thing that changes.
+    {
+      matchPackageNames: ['ghcr.io/drehtuer/**'],
+      groupName: 'build container',
+      semanticCommitType: 'devcontainer',
+      enabled: true,
     },
   ],
 }

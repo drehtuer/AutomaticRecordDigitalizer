@@ -8,6 +8,13 @@ on:
 permissions:
   contents: read
 
+# Every check runs in the build container the devcontainer uses
+# (github.com/drehtuer/BuildContainers), so a red check reproduces locally.
+# ruff and markdownlint need nothing beyond the shared python image; the
+# collision check needs the OpenCascade libraries of .devcontainer/Dockerfile
+# and therefore runs in the devcontainer itself. The digest below and the one
+# in .devcontainer/Dockerfile are the same, and Renovate moves them together.
+
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
@@ -16,35 +23,28 @@ jobs:
   python:
     name: ruff
     runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/drehtuer/python:latest@sha256:97ef8eedd774f8ff44f3159f74536fb3d0576196b9bb1d06ecec0ff42f5022f0
     steps:
       - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v7
-        with:
-          python-version: '3.12'
-
-      - name: Install ruff
-        run: |
-          python -m pip install --only-binary :all: ruff==0.16.6
-
+      # The version .devcontainer/setup.sh installs.
       - name: Lint
-        run: ruff check --output-format=github .
+        run: uvx --python 3.12 ruff@0.16.6 check --output-format=github .
 
   markdown:
     name: markdownlint
     runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/drehtuer/python:latest@sha256:97ef8eedd774f8ff44f3159f74536fb3d0576196b9bb1d06ecec0ff42f5022f0
     steps:
       - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v7
-        with:
-          node-version: '22'
-
-      - name: Install markdownlint-cli2
-        run: npm install --global --ignore-scripts markdownlint-cli2@0.23.2
-
+      # Node.js comes with the image. No install scripts, as before.
       - name: Lint
-        run: markdownlint-cli2
+        env:
+          NPM_CONFIG_IGNORE_SCRIPTS: 'true'
+        run: npx --yes markdownlint-cli2@0.23.2
 
   collisions:
     name: collision check
@@ -54,24 +54,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v7
-        with:
-          python-version: '3.12'
-          cache: pip
-          cache-dependency-path: cad/requirements.txt
-
-      - name: Install the OpenCascade system libraries
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            libgl1 libglu1-mesa libxi6 libxrender1 libxcursor1 libxft2 libxinerama1
-
-      - name: Install CadQuery
-        run: |
-          python -m pip install --only-binary :all: --require-hashes -r cad/requirements.txt
-
+      # Builds .devcontainer/ and runs its setup.sh (CadQuery from the hashed
+      # lock, wheels only), then the sweep, exactly as in the devcontainer.
       - name: Sweep the cycle for collisions
-        run: python -m cad.check_collisions
+        uses: devcontainers/ci@513af61f4de4f75d37e4438f184ba4358f0fc1ca # v0.3
+        with:
+          push: never
+          runCmd: python -m cad.check_collisions
 
   sonarcloud:
     name: SonarCloud scan
