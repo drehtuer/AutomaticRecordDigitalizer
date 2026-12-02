@@ -42,6 +42,11 @@ npx --yes markdownlint-cli2@0.23.2   # Markdown, configured in .markdownlint-cli
 python -m cad.check_collisions       # the full cycle, exit 1 on any intersection
 ```
 
+A fourth, `prek run --all-files` ([prek](https://prek.j178.dev)), runs the hygiene checks in
+`.pre-commit-config.yaml`: whitespace, merge markers, private keys, executable bits, and the syntax
+of the YAML, JSON and TOML files. CI runs it in `.github/workflows/prek.yml`; `prek install` makes it
+the git hook. The generated `cad/export/` and `cad/cycle.json` are excluded from it.
+
 Run them in the devcontainer, which is the container CI runs them in: the shared `python` build
 container from [BuildContainers](https://github.com/drehtuer/BuildContainers), plus the
 OpenCascade libraries in `.devcontainer/Dockerfile`. CI runs ruff and markdownlint in the shared
