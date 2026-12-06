@@ -26,7 +26,9 @@ jobs:
     container:
       image: ghcr.io/drehtuer/python:latest@sha256:362869509b0a5c51614c64fae102d5ee9c95e3e544a348b5235d3e9fd056014b
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       # The version .devcontainer/setup.sh installs.
       - name: Lint
@@ -39,7 +41,9 @@ jobs:
     container:
       image: ghcr.io/drehtuer/python:latest@sha256:362869509b0a5c51614c64fae102d5ee9c95e3e544a348b5235d3e9fd056014b
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       # Node.js comes with the image. No install scripts, as before.
       - name: Lint
@@ -53,7 +57,9 @@ jobs:
     # The full cycle is 831 samples and takes about a minute and a half.
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       # Builds .devcontainer/ and runs its setup.sh (CadQuery from the hashed
       # lock, wheels only), then the sweep, exactly as in the devcontainer.
@@ -75,7 +81,7 @@ jobs:
       contents: read
       pull-requests: read
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0   # the blame data behind new-code detection
           persist-credentials: false
