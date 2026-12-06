@@ -2,11 +2,17 @@
 // requirements current. Its pull requests run the same checks as any other.
 //
 // It took over from Dependabot's version updates and covers the same three
-// things. Dependabot alerts and security updates are repository settings, not
-// this file.
+// things, plus the hooks in .pre-commit-config.yaml. Dependabot alerts and
+// security updates are repository settings, not this file.
 {
   $schema: 'https://docs.renovatebot.com/renovate-schema.json',
-  extends: ['config:recommended'],
+  extends: [
+    'config:recommended',
+    // Actions are referenced by commit SHA with the release as a comment,
+    // which zizmor requires. Renovate pins any action added by tag and moves
+    // SHA and comment together.
+    'helpers:pinGitHubActionDigests',
+  ],
 
   // Monday morning, as before. The window is six hours wide because the hosted
   // Renovate app only gets to a repository every few hours; a narrower one can
@@ -30,11 +36,22 @@
     managerFilePatterns: ['/(^|/)cad/requirements\\.in$/'],
   },
 
+  // Off by default in Renovate. Only actionlint and zizmor are pinned there;
+  // the builtin hooks come with prek.
+  'pre-commit': {
+    enabled: true,
+  },
+
   packageRules: [
     // The actions pinned in .github/workflows/: one pull request for all of them.
     {
       matchManagers: ['github-actions'],
       groupName: 'actions',
+      semanticCommitType: 'ci',
+    },
+    // The workflow linters, pinned in .pre-commit-config.yaml. `ci:` as well.
+    {
+      matchManagers: ['pre-commit'],
       semanticCommitType: 'ci',
     },
     // Generated and kept by ansible-github. A bump here is reverted on the next

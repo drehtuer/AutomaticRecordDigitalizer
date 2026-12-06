@@ -44,8 +44,11 @@ python -m cad.check_collisions       # the full cycle, exit 1 on any intersectio
 
 A fourth, `prek run --all-files` ([prek](https://prek.j178.dev)), runs the hygiene checks in
 `.pre-commit-config.yaml`: whitespace, merge markers, private keys, executable bits, and the syntax
-of the YAML, JSON and TOML files. CI runs it in `.github/workflows/prek.yml`; `prek install` makes it
-the git hook. The generated `cad/export/` and `cad/cycle.json` are excluded from it.
+of the YAML, JSON and TOML files. It also lints the workflows: actionlint for their syntax and the
+shell in `run:` blocks, zizmor for their security (actions pinned to a commit, no template
+injection, no credentials left in `.git`). CI runs it in `.github/workflows/prek.yml`;
+`prek install` makes it the git hook. The generated `cad/export/` and `cad/cycle.json` are excluded
+from it.
 
 Run them in the devcontainer, which is the container CI runs them in: the shared `python` build
 container from [BuildContainers](https://github.com/drehtuer/BuildContainers), plus the
@@ -67,9 +70,9 @@ volume) and markdownlint-cli2 into `~/.local`; both are on the `PATH`. markdownl
 silently falls back to an older version that lints against a smaller ruleset, which passes
 locally and then fails in CI, which is one more reason to run it in the container.
 
-Renovate (`renovate.json5`) keeps the actions, the CAD requirements and the build container
-current, on Monday mornings; its pull requests run the same checks as any other, and the Dependency
-Dashboard issue lists what is pending. The build container's digest sits in
+Renovate (`renovate.json5`) keeps the actions, the prek hooks, the CAD requirements and the build
+container current, on Monday mornings; its pull requests run the same checks as any other, and the
+Dependency Dashboard issue lists what is pending. The build container's digest sits in
 `.devcontainer/Dockerfile` and in `ci.yml`, and one pull request moves all of them; the image is
 rebuilt weekly with Ubuntu's security updates. Python 3.12 is pinned by `setup.sh`, ci.yml and the
 lock, and raised by hand, together with the lock. A CadQuery pull request changes `requirements.in` only: Renovate cannot rerun this
