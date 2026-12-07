@@ -24,7 +24,7 @@ jobs:
     name: ruff
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/drehtuer/python:latest@sha256:362869509b0a5c51614c64fae102d5ee9c95e3e544a348b5235d3e9fd056014b
+      image: ghcr.io/drehtuer/python:latest@sha256:52dc4d3cdd6ea9ab985c579701d3390ea0f40181bdbb440ed61974f7f5d974a2
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -39,7 +39,7 @@ jobs:
     name: markdownlint
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/drehtuer/python:latest@sha256:362869509b0a5c51614c64fae102d5ee9c95e3e544a348b5235d3e9fd056014b
+      image: ghcr.io/drehtuer/python:latest@sha256:52dc4d3cdd6ea9ab985c579701d3390ea0f40181bdbb440ed61974f7f5d974a2
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

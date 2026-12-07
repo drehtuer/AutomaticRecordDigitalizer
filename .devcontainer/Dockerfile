@@ -5,7 +5,7 @@
 #
 # CI builds the collision check in this same container (devcontainers/ci in
 # .github/workflows/ci.yml), so a failure there reproduces here.
-FROM ghcr.io/drehtuer/python:latest@sha256:362869509b0a5c51614c64fae102d5ee9c95e3e544a348b5235d3e9fd056014b
+FROM ghcr.io/drehtuer/python:latest@sha256:52dc4d3cdd6ea9ab985c579701d3390ea0f40181bdbb440ed61974f7f5d974a2
 
 # Installing needs root; the image goes back to builder at the end.
 # hadolint ignore=DL3002
