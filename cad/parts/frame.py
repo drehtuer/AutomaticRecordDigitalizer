@@ -1,4 +1,5 @@
 """Plywood box frame with V-slot beams, flip station and electronics box."""
+
 from math import degrees
 
 from .. import params as P
@@ -45,11 +46,22 @@ def station():
     """Ring rest on its post, with the opening towards +Y, standing on a foot screwed to the bench."""
     ring = torus_z(P.ST_RING_R, P.ST_RING_TUBE, 0, 0, 0, arc_deg=360 - degrees(P.ST_GAP))
     # revolve starts at +X; rotate so the gap is centred on +Y
-    ring = ring.rotate((0, 0, 0), (0, 0, 1), 90 + degrees(P.ST_GAP) / 2).translate((P.ST_X, P.ST_Y, P.ST_Z))
+    ring = ring.rotate((0, 0, 0), (0, 0, 1), 90 + degrees(P.ST_GAP) / 2).translate(
+        (P.ST_X, P.ST_Y, P.ST_Z)
+    )
     foot = cyl_z(P.ST_FOOT_R, P.ST_FOOT_T, P.ST_X, P.ST_POST_Y, 0)
     post = cyl_z(12, P.ST_Z - P.ST_FOOT_T, P.ST_X, P.ST_POST_Y, P.ST_FOOT_T)
-    arm = box(22, P.ST_Y - P.ST_POST_Y - P.ST_RING_R + 12, 22, P.ST_X, (P.ST_POST_Y + P.ST_Y - P.ST_RING_R + 8) / 2, P.ST_ARM_Z)
-    riser = box(22, 16, P.ST_Z - P.ST_ARM_Z, P.ST_X, P.ST_Y - P.ST_RING_R, (P.ST_Z + P.ST_ARM_Z) / 2)
+    arm = box(
+        22,
+        P.ST_Y - P.ST_POST_Y - P.ST_RING_R + 12,
+        22,
+        P.ST_X,
+        (P.ST_POST_Y + P.ST_Y - P.ST_RING_R + 8) / 2,
+        P.ST_ARM_Z,
+    )
+    riser = box(
+        22, 16, P.ST_Z - P.ST_ARM_Z, P.ST_X, P.ST_Y - P.ST_RING_R, (P.ST_Z + P.ST_ARM_Z) / 2
+    )
     return union_all([ring, post, arm, riser, foot])
 
 
@@ -66,7 +78,9 @@ def ring_rest():
 
 def record_on_ring(r=P.RECORD_12_R):
     z = P.ST_Z + P.ST_RING_TUBE + P.ST_PAD
-    return cyl_z(r, P.RECORD_T, P.ST_X, P.ST_Y, z).cut(cyl_z(P.HOLE_R, P.RECORD_T + 2, P.ST_X, P.ST_Y, z - 1))
+    return cyl_z(r, P.RECORD_T, P.ST_X, P.ST_Y, z).cut(
+        cyl_z(P.HOLE_R, P.RECORD_T + 2, P.ST_X, P.ST_Y, z - 1)
+    )
 
 
 def bench():

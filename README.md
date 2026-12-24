@@ -28,7 +28,7 @@ Concept design finished and reviewed in September 2026; first parametric CAD in 
 `docs/` holds the design in detail:
 
 | Document | Contents |
-|---|---|
+| --- | --- |
 | [01-design-specification.md](docs/01-design-specification.md) | Mechanical layout, every subsystem, dimensions, materials |
 | [02-operating-cycle.md](docs/02-operating-cycle.md) | The cycle step by step, motion-planning rules, fault handling |
 | [03-electronics-and-software.md](docs/03-electronics-and-software.md) | Controller, wiring, Klipper, orchestrator, vision, web UI, recording |

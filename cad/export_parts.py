@@ -1,7 +1,8 @@
 """Export STL files of the printed parts and STEP files of the sub-assemblies.
 
-    python -m cad.export_parts
+python -m cad.export_parts
 """
+
 from pathlib import Path
 
 import cadquery as cq

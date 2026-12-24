@@ -2,7 +2,7 @@
 // requirements current. Its pull requests run the same checks as any other.
 //
 // It took over from Dependabot's version updates and covers the same three
-// things, plus the hooks in .pre-commit-config.yaml. Dependabot alerts and
+// things. ansible-github keeps the hooks in .pre-commit-config.yaml. Dependabot alerts and
 // security updates are repository settings, not this file.
 {
   $schema: 'https://docs.renovatebot.com/renovate-schema.json',
@@ -36,22 +36,11 @@
     managerFilePatterns: ['/(^|/)cad/requirements\\.in$/'],
   },
 
-  // Off by default in Renovate. Only actionlint and zizmor are pinned there;
-  // the builtin hooks come with prek.
-  'pre-commit': {
-    enabled: true,
-  },
-
   packageRules: [
     // The actions pinned in .github/workflows/: one pull request for all of them.
     {
       matchManagers: ['github-actions'],
       groupName: 'actions',
-      semanticCommitType: 'ci',
-    },
-    // The workflow linters, pinned in .pre-commit-config.yaml. `ci:` as well.
-    {
-      matchManagers: ['pre-commit'],
       semanticCommitType: 'ci',
     },
     // Generated and kept by ansible-github. A bump here is reverted on the next

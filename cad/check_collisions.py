@@ -13,6 +13,7 @@ a 7" with a 10", the largest the loading rule allows next to a 7" (with a 12" th
 foot and the wrist hub reach below the neighbour's edge, which is why the rule exists).
 Exit code 1 if any collision above the tolerance is found.
 """
+
 import argparse
 import math
 import sys
@@ -22,14 +23,23 @@ from . import kinematics as K
 from .assembly import Machine
 from .parts.carousel import RADII
 
-SIZE_DEPENDENT = ("pick", "place", "return")     # the poses whose path differs with the record's size
-NEIGHBOUR = {"12": "12", "10": "12", "7": "10"}   # the largest record the loading rule allows on the front side of each size
+SIZE_DEPENDENT = ("pick", "place", "return")  # the poses whose path differs with the record's size
+NEIGHBOUR = {
+    "12": "12",
+    "10": "12",
+    "7": "10",
+}  # the largest record the loading rule allows on the front side of each size
 
 
 def bbox_overlap(a, b, margin=0.0):
-    return not (a.xmax + margin < b.xmin or b.xmax + margin < a.xmin or
-                a.ymax + margin < b.ymin or b.ymax + margin < a.ymin or
-                a.zmax + margin < b.zmin or b.zmax + margin < a.zmin)
+    return not (
+        a.xmax + margin < b.xmin
+        or b.xmax + margin < a.xmin
+        or a.ymax + margin < b.ymin
+        or b.ymax + margin < a.ymin
+        or a.zmax + margin < b.zmin
+        or b.zmax + margin < a.zmin
+    )
 
 
 def samples(k0, k1, step_mm, step_deg):
@@ -39,8 +49,17 @@ def samples(k0, k1, step_mm, step_deg):
     return [(i / n, K.interpolate(k0, k1, i / n)) for i in range(n + 1)]
 
 
-CHECK_MOVING = ("z_carriage", "wrist", "record_held", "column_post", "outrigger_cables", "wrist_cables")   # x/y carriages ride on the beams by design
-SKIP_PAIRS = {("wrist", "tonearm")}                        # the fork straddles the finger lift: checked separately with a margin
+CHECK_MOVING = (
+    "z_carriage",
+    "wrist",
+    "record_held",
+    "column_post",
+    "outrigger_cables",
+    "wrist_cables",
+)  # x/y carriages ride on the beams by design
+SKIP_PAIRS = {
+    ("wrist", "tonearm")
+}  # the fork straddles the finger lift: checked separately with a margin
 
 
 def main():
@@ -49,16 +68,25 @@ def main():
     ap.add_argument("--deg", type=float, default=5.0, help="sampling step in degrees")
     ap.add_argument("--tol", type=float, default=1.0, help="intersection volume tolerance in mm^3")
     ap.add_argument("--poses", nargs="*", help="pose ids to check (default: all)")
-    ap.add_argument("--size", choices=sorted(RADII), help="one record size only, through every pose (default: all sizes)")
-    ap.add_argument("--neighbour", choices=sorted(RADII) + ["none"],
-                    help="what stands in the slot on the front side of the pick (default: the largest the loading rule allows)")
+    ap.add_argument(
+        "--size",
+        choices=sorted(RADII),
+        help="one record size only, through every pose (default: all sizes)",
+    )
+    ap.add_argument(
+        "--neighbour",
+        choices=sorted(RADII) + ["none"],
+        help="what stands in the slot on the front side of the pick (default: the largest the loading rule allows)",
+    )
     args = ap.parse_args()
 
     if args.size:
         runs = [(args.size, args.poses)]
     else:
-        runs = [("12", args.poses)] + [(sz, [p for p in SIZE_DEPENDENT if not args.poses or p in args.poses])
-                                       for sz in ("10", "7")]
+        runs = [("12", args.poses)] + [
+            (sz, [p for p in SIZE_DEPENDENT if not args.poses or p in args.poses])
+            for sz in ("10", "7")
+        ]
     t0 = time.time()
     findings, n_samples = [], 0
     for size, pose_ids in runs:
@@ -66,7 +94,9 @@ def main():
             continue
         nb = args.neighbour or NEIGHBOUR[size]
         m = Machine(RADII[size], None if nb == "none" else RADII[nb])
-        print(f'--- {size}" record, {"nothing" if nb == "none" else nb + chr(34)} in the slot on its front side ---')
+        print(
+            f'--- {size}" record, {"nothing" if nb == "none" else nb + chr(34)} in the slot on its front side ---'
+        )
         n_samples += sweep(m, K.full_cycle(RADII[size]), pose_ids, args, findings, t0, size)
     print(f"\n{n_samples} samples, {len(findings)} collisions above {args.tol} mm^3")
     sys.exit(1 if findings else 0)
@@ -110,8 +140,10 @@ def sweep_pose(m, pose, keys, args, findings, size):
             n_samples += 1
             for mn, en, vol in collisions_at(m, s, vis, args.tol):
                 findings.append((size, pose["id"], si, round(t, 2), mn, en, round(vol)))
-                print(f"COLLISION {size:>2s}\" {pose['id']:8s} seg {si} t={t:.2f}  {mn} x {en}: {vol:.0f} mm^3   "
-                      f"at x={s['x']:.0f} y={s['y']:.0f} z={s['z']:.0f} phi={s['phi']:.0f}")
+                print(
+                    f'COLLISION {size:>2s}" {pose["id"]:8s} seg {si} t={t:.2f}  {mn} x {en}: {vol:.0f} mm^3   '
+                    f"at x={s['x']:.0f} y={s['y']:.0f} z={s['z']:.0f} phi={s['phi']:.0f}"
+                )
     return n_samples
 
 
@@ -121,7 +153,9 @@ def sweep(m, cycle, pose_ids, args, findings, t0, size):
         if pose_ids and pose["id"] not in pose_ids:
             continue
         n_samples += sweep_pose(m, pose, keys, args, findings, size)
-        print(f"checked {pose['id']:8s} ({len(keys) - 1} segments)   elapsed {time.time() - t0:.0f}s")
+        print(
+            f"checked {pose['id']:8s} ({len(keys) - 1} segments)   elapsed {time.time() - t0:.0f}s"
+        )
     return n_samples
 
 

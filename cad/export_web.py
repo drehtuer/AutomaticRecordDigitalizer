@@ -14,6 +14,7 @@ here restates a dimension: everything comes from params.py through Machine.
 
 The cycle itself is not written here. It is cycle.json, from kinematics.
 """
+
 import json
 from pathlib import Path
 
@@ -29,7 +30,6 @@ EXPORT = Path(__file__).parent / "export" / "web"
 # Coarser than the STEP and STL exports on purpose: this file crosses a network.
 TOLERANCE = 0.5
 ANGULAR_TOLERANCE = 0.5
-
 
 
 def rest_parts(m):
@@ -83,18 +83,34 @@ def scene(m):
     return {
         "units": "mm",
         "sizes": sizes,
-        "carousel": {"centre": [P.CAR_CX, P.CAR_CY], "slots": P.CAR_SLOTS,
-                     "load": {str(k): sz for k, sz in DEMO_LOAD.items()}},
+        "carousel": {
+            "centre": [P.CAR_CX, P.CAR_CY],
+            "slots": P.CAR_SLOTS,
+            "load": {str(k): sz for k, sz in DEMO_LOAD.items()},
+        },
         "wrist": {"offsetX": P.WRIST_X},
         "tonearm": {"pivot": list(P.ARM_PIVOT), "lift": P.ARM_LIFT},
         # Which node names hang off which moving group. The viewer nests them
         # x -> y -> z -> wrist, exactly as Machine.moving composes the transforms.
         "groups": {
-            "static": ["bench", "frame", "station", "plinth", "deck_interface",
-                       "deck_camera", "carousel_base", *m.electronics, *m.display_static,
-                       *[f"record_platter_{sz}" for sz in sizes], *[f"record_ring_{sz}" for sz in sizes]],
-            "carousel": ["carousel_disc", *[f"record_slot0_{sz}" for sz in sizes],
-                         *[f"record_slot{k}" for k in range(1, P.CAR_SLOTS) if m.slot_recs0[k] is not None]],
+            "static": [
+                "bench",
+                "frame",
+                "station",
+                "plinth",
+                "deck_interface",
+                "deck_camera",
+                "carousel_base",
+                *m.electronics,
+                *m.display_static,
+                *[f"record_platter_{sz}" for sz in sizes],
+                *[f"record_ring_{sz}" for sz in sizes],
+            ],
+            "carousel": [
+                "carousel_disc",
+                *[f"record_slot0_{sz}" for sz in sizes],
+                *[f"record_slot{k}" for k in range(1, P.CAR_SLOTS) if m.slot_recs0[k] is not None],
+            ],
             "tonearm": ["tonearm"],
             "x": ["x_carriage", *m.display_x],
             "y": ["y_carriage", *m.display_y],
@@ -127,8 +143,7 @@ def main():
     meta = EXPORT / "scene.json"
     meta.write_text(json.dumps(scene(m), indent=1) + "\n")
 
-    print(f"wrote {glb.name}: {glb.stat().st_size / 1024:.0f} kB, "
-          f"{len(rest_parts(m))} parts")
+    print(f"wrote {glb.name}: {glb.stat().st_size / 1024:.0f} kB, {len(rest_parts(m))} parts")
     print(f"wrote {meta.name}")
 
 

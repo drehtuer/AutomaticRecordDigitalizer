@@ -38,7 +38,7 @@ All three run in CI on every pull request, and all three must be clean before pu
 
 ```sh
 ruff check .                         # Python, configured in ruff.toml
-npx --yes markdownlint-cli2@0.23.2   # Markdown, configured in .markdownlint-cli2.yaml
+npx --yes markdownlint-cli2@0.23.2   # Markdown, configured in .markdownlint-cli2.jsonc
 python -m cad.check_collisions       # the full cycle, exit 1 on any intersection
 ```
 

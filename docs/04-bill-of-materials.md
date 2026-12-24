@@ -5,7 +5,7 @@ Prices are typical German retail, rounded, and will drift; check before ordering
 ## Bought parts
 
 | Group | Part | Qty | ≈ € |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Frame | 18 mm OSB 3 for the three panels and 18 mm MDF for the two carousel discs, bought cut to size and charged by area (planned as two 2500 × 1250 OSB sheets and one 2440 × 1220 MDF sheet); a 25 × 25 × 3 steel angle for the two inside corners, M4 T-nuts and machine screws for the parts that come off again, penny washers for the beam bolts; a further sheet for the bench top only if there is no bench | 2 + 1 | 137 |
 | Frame | 2040 V-slot extrusion 1.3 m (X beams) | 2 | 30 |
 | Frame | 2040 V-slot 0.94 m (cross beam, spanning the 86 cm frame with the plates outside it) and 0.76 m (the Z column, carrying the rail), 2020 0.88 m (end tie), 25 M5 slide-in nuts and 20 T-head bolts, M3 T-nuts for the rail; the corner brackets and the rest of the slot hardware come from the donor | 1 set | 45 |
@@ -41,7 +41,7 @@ Not included, because they are already on hand: the 3D printer, the turntable (O
 The table above is the planning estimate, rounded, and it counts the sheet material and the filament. The [sourcing pass](../sourcing/bom-shopping-list.md) priced every line against live shop pages on 10 September and again on 3 October 2026, and costed three ways of actually ordering it, including shipping and excluding filament, sheet material and the other Baumarkt items. The routes include the crimp tool and the heat gun, about 48 €, which this table leaves out with the other tools; parts already ordered on 3 October and bought on 7 October count as owned, which is why these totals are lower than the 3 October figures. The donor route is the build; the other two stay as the priced record of the Octopus alternative. The Baumarkt sheet, priced at Hornbach for pickup, comes on top of whichever route is ordered. The figures below are from before the deliveries were booked; since 17 October every online part of the donor route is on hand, and what is left to buy is about 47 € of the Baumarkt sheet:
 
 | Route | Parts | Shipping | Delivered |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Cheapest per line, 9 suppliers, 9 parcels | 824,22 | 48,87 | **873,09** |
 | Consolidated into 6 suppliers | 730,47 | 40,62 | **771,09** |
 | **With the donor printer, 4 suppliers and the donor — the build** | 561,21 | 25,35 | **586,56** |
@@ -56,7 +56,7 @@ Where to trim further: the donor printer route above is the real saving. The pan
 A used 3D printer is the cheapest source for most of the motion parts and is worth buying before anything else on the list. What it has to bring: at least four NEMA17 steppers, a 24 V supply, GT2 belts and pulleys, a T8 lead screw, V-slot extrusion with Delrin wheels and carriage plates, end-stops, and ideally a 32-bit board that runs Klipper. Candidates in rough order of usefulness:
 
 | Donor | What it contributes | Notes |
-|---|---|---|
+| --- | --- | --- |
 | Creality CR-10 / CR-10S (300–500 mm) | 4–5 steppers, 2040/4040 V-slot up to 60 cm, 1–2 lead screws 40 cm, wheels, 24 V PSU, board | The best fit: longest extrusions and lead screws of the cheap decks; the S5 (500 mm) variant most of all |
 | Creality Ender 3 Max Neo | 4 steppers, dual Z with two motors, 300 × 300 frame so longer 2040 members than a plain Ender 3, wheels, 350 W supply, 32-bit board | Second only to a CR-10: the bigger frame and the second Z motor and screw are exactly what this machine wants |
 | Creality Ender 3 / 3 Pro / V2 | 4 steppers, short 2020/2040 V-slot, 1 lead screw 36 cm, wheels, 24 V PSU, 4.2.x board (Klipper-capable, 4 drivers) | Plentiful and cheap; the long members must still be bought |
@@ -76,7 +76,7 @@ Two things to know about the donor's board. Only the 32-bit Creality 4.2.2 and 4
 Roughly 30 distinct parts, 50 to 70 hours of printing. PETG unless marked TPU.
 
 | Assembly | Parts |
-|---|---|
+| --- | --- |
 | Gantry | 2 V-wheel carriage plates for the X beams (or the donor's), cross-beam end brackets, Y wheel plate, Z guide block, Z carriage with outrigger, lead-screw nut holder, column end caps |
 | Wrist | hub with bearing seats, arm, cup bracket, hose clip, wrist camera mount, finger-lift fork with TPU lining, Hall sensor mount |
 | Carousel | centre hub, 24 slot combs with V floors, 8 GT2 tooth-ring segments, 10 roller brackets, stepper mount with pulley, home-mark flag and sensor mount |

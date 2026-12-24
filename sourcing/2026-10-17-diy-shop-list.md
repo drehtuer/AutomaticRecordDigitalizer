@@ -11,7 +11,7 @@ These are the parts still open on the build after everything received up to 17 O
 ## To buy
 
 | # | Item | What it must be | Qty | Hornbach € | For |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | 1 | ~~[Nyloc nuts M4](https://www.hornbach.de/p/reyher-sechskant-sicherungsmutter-selbstsichernd-din-985-m4-galv-verzinkt-100-stueck/10316869/)~~ | DIN 985, self-locking, zinc-plated | small pack, about 10 needed | ~~2,60 (100)~~ | bought 17.10 at Pasinger Baumarkt, 2,99 € |
 | 2 | [Steel angle](https://www.hornbach.de/p/winkelprofil-stahl-25x25x3-mm-2-m/799644/) | 25 x 25 x 3 mm, raw or zinc-plated, 2 m (or 2 x 1 m) | 1 | 10,05 | the two inside corners where the side panels meet the end panel, cut 2 x 830 mm. Steel, not thin aluminium: it carries the corner joint the OSB edge cannot. |
 | 3 | [Screw-on rubber feet](https://www.hornbach.de/p/tarrox-schutzpuffer-zum-schrauben-schwarz-o-20x10-mm-4-stueck/10565300/) | about Ø 20 x 10 mm, with screw | 4 | 1,95 | feet for the carousel base plate |
@@ -27,7 +27,7 @@ These are the parts still open on the build after everything received up to 17 O
 ## Only if needed
 
 | # | Item | What it must be | When |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 11 | [MDF E1 18 mm, cut to 860 x 860 mm](https://www.hornbach.de/p/mdf-platte-e1-2440-x-1220-x-18-mm/3809826/) | the shop's cutting service | only if the second MDF piece really is 680 x 880 (about 15,50 € at Hornbach's 20,95 €/m²) |
 | 12 | [Scrap OSB or plywood, 18 mm](https://www.hornbach.de/p/osb-3-platte-2500-x-1250-x-18-mm/3397986/) | offcut, roughly 300 x 300 mm | the OSB was bought cut to the three panels, so there is no offcut for the deck stop, feet and test pieces |
 | 13 | ~~[Wood glue](https://www.hornbach.de/s/4015000088732)~~ | another bottle, D2 or D3 | bought 17.10 at Pasinger Baumarkt, 7,99 € |

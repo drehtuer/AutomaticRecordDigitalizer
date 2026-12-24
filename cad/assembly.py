@@ -1,8 +1,9 @@
 """Build the machine at a pose, as CadQuery solids or as a cq.Assembly for STEP export.
 
-    python -m cad.assembly                 # exports export/assembly_<pose>.step for a few poses
-    python -m cad.assembly place regrip    # chosen pose ids
+python -m cad.assembly                 # exports export/assembly_<pose>.step for a few poses
+python -m cad.assembly place regrip    # chosen pose ids
 """
+
 import sys
 from pathlib import Path
 
@@ -44,9 +45,14 @@ class Machine:
         self.car_disc0 = carousel.disc()
         radii = {0: record_r, 1: neighbour_r}
         if load:
-            radii = {0: record_r, **{k: (carousel.RADII[sz] if sz else None) for k, sz in load.items()}}
+            radii = {
+                0: record_r,
+                **{k: (carousel.RADII[sz] if sz else None) for k, sz in load.items()},
+            }
         self.slot_radii = [radii.get(k, P.RECORD_12_R) for k in range(P.CAR_SLOTS)]
-        self.slot_recs0 = [carousel.record_in_slot(k, r) if r else None for k, r in enumerate(self.slot_radii)]
+        self.slot_recs0 = [
+            carousel.record_in_slot(k, r) if r else None for k, r in enumerate(self.slot_radii)
+        ]
         self.xcar0 = gantry.x_carriage()
         self.ycar0 = gantry.y_carriage()
         self.zcar0 = gantry.z_carriage()
@@ -74,9 +80,16 @@ class Machine:
         return out
 
     def static(self):
-        return {"bench": self.bench, "frame": self.frame, "station": self.station, "plinth": self.plinth,
-                "deck_interface": self.deck_if, "deck_camera": self.deck_cam, "carousel_base": self.car_base,
-                **self.electronics}
+        return {
+            "bench": self.bench,
+            "frame": self.frame,
+            "station": self.station,
+            "plinth": self.plinth,
+            "deck_interface": self.deck_if,
+            "deck_camera": self.deck_cam,
+            "carousel_base": self.car_base,
+            **self.electronics,
+        }
 
     def environment(self, s, vis):
         """Static-for-this-pose solids the gantry must not touch."""
@@ -110,11 +123,21 @@ class Machine:
 
 
 COLORS = {
-    "bench": (0.85, 0.80, 0.69), "frame": (0.89, 0.79, 0.63), "station": (0.85, 0.39, 0.17),
-    "plinth": (0.78, 0.80, 0.82), "deck_interface": (0.24, 0.27, 0.31), "deck_camera": (0.11, 0.11, 0.13),
-    "carousel_base": (0.24, 0.27, 0.31), "carousel_disc": (0.89, 0.79, 0.63), "tonearm": (0.72, 0.75, 0.78),
-    "x_carriage": (0.17, 0.18, 0.21), "y_carriage": (0.24, 0.27, 0.31), "z_carriage": (0.24, 0.27, 0.31),
-    "wrist": (0.85, 0.39, 0.17), "outrigger_cables": electronics.CABLE_DEFAULT, "wrist_cables": electronics.CABLE_DEFAULT,
+    "bench": (0.85, 0.80, 0.69),
+    "frame": (0.89, 0.79, 0.63),
+    "station": (0.85, 0.39, 0.17),
+    "plinth": (0.78, 0.80, 0.82),
+    "deck_interface": (0.24, 0.27, 0.31),
+    "deck_camera": (0.11, 0.11, 0.13),
+    "carousel_base": (0.24, 0.27, 0.31),
+    "carousel_disc": (0.89, 0.79, 0.63),
+    "tonearm": (0.72, 0.75, 0.78),
+    "x_carriage": (0.17, 0.18, 0.21),
+    "y_carriage": (0.24, 0.27, 0.31),
+    "z_carriage": (0.24, 0.27, 0.31),
+    "wrist": (0.85, 0.39, 0.17),
+    "outrigger_cables": electronics.CABLE_DEFAULT,
+    "wrist_cables": electronics.CABLE_DEFAULT,
     **electronics.COLORS,
 }
 
@@ -132,7 +155,11 @@ def color_of(name):
 def build_assembly(state, vis, record_r=P.RECORD_12_R):
     m = Machine(record_r)
     asm = cq.Assembly(name="AutomaticRecordDigitalizer")
-    for name, solid in {**m.environment(state, vis), **m.moving(state, vis), **m.display(state)}.items():
+    for name, solid in {
+        **m.environment(state, vis),
+        **m.moving(state, vis),
+        **m.display(state),
+    }.items():
         asm.add(solid, name=name, color=cq.Color(*color_of(name)))
     return asm
 
