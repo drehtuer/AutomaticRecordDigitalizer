@@ -70,8 +70,8 @@ volume) and markdownlint-cli2 into `~/.local`; both are on the `PATH`. markdownl
 silently falls back to an older version that lints against a smaller ruleset, which passes
 locally and then fails in CI, which is one more reason to run it in the container.
 
-Renovate (`renovate.json5`) keeps the actions, the prek hooks, the CAD requirements and the build
-container current, on Monday mornings; its pull requests run the same checks as any other, and the
+Renovate (`renovate.json5`) keeps the actions, the CAD requirements and the build container
+current, on Monday mornings (ansible-github keeps the prek hooks); its pull requests run the same checks as any other, and the
 Dependency Dashboard issue lists what is pending. The build container's digest sits in
 `.devcontainer/Dockerfile` and in `ci.yml`, and one pull request moves all of them; the image is
 rebuilt weekly with Ubuntu's security updates. Python 3.12 is pinned by `setup.sh`, ci.yml and the
