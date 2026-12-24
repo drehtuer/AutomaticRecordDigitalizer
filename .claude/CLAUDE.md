@@ -70,14 +70,15 @@ volume) and markdownlint-cli2 into `~/.local`; both are on the `PATH`. markdownl
 silently falls back to an older version that lints against a smaller ruleset, which passes
 locally and then fails in CI, which is one more reason to run it in the container.
 
-Renovate (`renovate.json5`) keeps the actions, the CAD requirements and the build container
-current, on Monday mornings (ansible-github keeps the prek hooks); its pull requests run the same checks as any other, and the
-Dependency Dashboard issue lists what is pending. The build container's digest sits in
+Renovate (`renovate.json5`) keeps the actions, the CAD requirements and the build container current,
+on Monday mornings; its pull requests run the same checks as any other, and the Dependency Dashboard
+issue lists what is pending. The `rev:` pins of the prek hooks in `.pre-commit-config.yaml` are kept
+current by ansible-github instead, through its template. The build container's digest sits in
 `.devcontainer/Dockerfile` and in `ci.yml`, and one pull request moves all of them; the image is
 rebuilt weekly with Ubuntu's security updates. Python 3.12 is pinned by `setup.sh`, ci.yml and the
-lock, and raised by hand, together with the lock. A CadQuery pull request changes `requirements.in` only: Renovate cannot rerun this
-lock's compile command, so recompile the lock (below) on its branch before merging. Dependabot is
-left only for security updates, a repository setting.
+lock, and raised by hand, together with the lock. A CadQuery pull request changes `requirements.in`
+only: Renovate cannot rerun this lock's compile command, so recompile the lock (below) on its branch
+before merging. Dependabot is left only for security updates, a repository setting.
 
 `cad/requirements.in` names what the CAD needs and `cad/requirements.txt` is the lock compiled from
 it, every package pinned with its hashes, for Python 3.12 on Linux. CI and the devcontainer install
@@ -97,8 +98,10 @@ Actions secret. It skips pull requests from forks and from Dependabot, which do 
 SonarCloud refuses a CI scan while its Automatic Analysis is on, so that stays off (Administration >
 Analysis Method on sonarcloud.io).
 
-Formatting is governed by `.editorconfig`: UTF-8, LF, a final newline, spaces not tabs, two-space
-indentation everywhere except Python, which stays at the four spaces PEP 8 and ruff assume.
+Formatting is governed by `.editorconfig`, which ansible-github manages (change its template, not the
+file here): UTF-8, LF, a final newline and spaces not tabs. Indentation is four spaces by default,
+Python, shell and the Dockerfile included, and two in the file types it lists, among them Markdown,
+YAML, JSON, TOML and HTML.
 
 ## Layout
 
