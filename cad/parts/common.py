@@ -24,7 +24,7 @@ def cyl_y(r, h, cx=0.0, y0=0.0, cz=0.0):
 
 
 def ring_z(r_out, r_in, h, cx=0.0, cy=0.0, z0=0.0):
-    return (cq.Workplane("XY").circle(r_out).circle(r_in).extrude(h).translate((cx, cy, z0)))
+    return cq.Workplane("XY").circle(r_out).circle(r_in).extrude(h).translate((cx, cy, z0))
 
 
 def torus_z(r_major, r_minor, cx=0.0, cy=0.0, cz=0.0, arc_deg=360.0):

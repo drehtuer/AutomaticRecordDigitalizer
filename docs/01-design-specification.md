@@ -19,7 +19,7 @@ The electronics are not boxed: the controller board and its supply mount on the 
 The gantry is a Cartesian XYZ with one rotary axis:
 
 | Axis | Mechanism | Travel | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | X | GT2 belt, NEMA17, Delrin wheels on 2040 V-slot beams | ≈ 80 cm | From the carousel pick slot to the tonearm rest |
 | Y | GT2 belt, NEMA17, Delrin wheels on a 2040 V-slot cross beam | ≈ 63 cm | The concept assumed 45 cm; the planner's re-grip poses reach from −34 cm to +28.5 cm. The 94 cm cross beam gives about 70 cm; the frame is 86 cm wide so the fork clears the rear panel at the re-grip pose |
 | Z | T8 lead screw, NEMA17, moving column on an MGN12 rail | ≈ 60 cm | Column slides through a guide on the cross beam; self-locking; the one axis that keeps a linear rail |

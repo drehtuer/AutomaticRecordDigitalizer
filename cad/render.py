@@ -12,6 +12,7 @@ timeline the web viewer plays, places every rigid body exactly as the viewer doe
 frames as one animated PNG. The parts are tessellated once, shaded with one light, and rasterised
 through a depth buffer; the result is a picture of the model, not a photograph of anything.
 """
+
 import argparse
 import struct
 import zlib
@@ -33,11 +34,11 @@ BACKGROUND = (0.97, 0.97, 0.96)
 # name: (azimuth about Z from +X, elevation above the horizon, degrees). The camera looks at the
 # machine from that direction; +Y is the front of the bench.
 VIEWS = {
-    "overview": (35.0, 28.0),      # from the front, deck end nearer
-    "rear": (-88.0, 12.0),         # from behind: the controller group, the pump, the X chain
-    "deck-end": (2.0, 10.0),       # from beyond the deck-end panel: the Pi group
-    "top": (0.0, 89.0),            # straight down
-    "carousel": (155.0, 30.0),     # from the open end, over the carousel
+    "overview": (35.0, 28.0),  # from the front, deck end nearer
+    "rear": (-88.0, 12.0),  # from behind: the controller group, the pump, the X chain
+    "deck-end": (2.0, 10.0),  # from beyond the deck-end panel: the Pi group
+    "top": (0.0, 89.0),  # straight down
+    "carousel": (155.0, 30.0),  # from the open end, over the carousel
 }
 ANIMATION_VIEW = (35.0, 24.0)
 
@@ -46,7 +47,7 @@ ANIMATION_VIEW = (35.0, 24.0)
 def camera(az, el):
     """Right, up and towards-the-viewer unit vectors for a camera at azimuth az and elevation el."""
     a, e = radians(az), radians(el)
-    view = np.array([cos(e) * cos(a), cos(e) * sin(a), sin(e)])     # from the scene towards the camera
+    view = np.array([cos(e) * cos(a), cos(e) * sin(a), sin(e)])  # from the scene towards the camera
     up0 = np.array([0.0, 0.0, 1.0])
     right = np.cross(up0, view)
     right /= np.linalg.norm(right)
@@ -116,8 +117,12 @@ def timeline(cycle):
     for pi, pose in enumerate(cycle):
         ks = pose["keyframes"]
         for a, b in zip(ks[:-1], ks[1:], strict=True):
-            d = (np.hypot(b["x"] - a["x"], np.hypot(b["y"] - a["y"], b["z"] - a["z"]))
-                 + abs(b["phi"] - a["phi"]) * 3 + abs(b["c"] - a["c"]) * 3 + abs(b["a"] - a["a"]) * 3)
+            d = (
+                np.hypot(b["x"] - a["x"], np.hypot(b["y"] - a["y"], b["z"] - a["z"]))
+                + abs(b["phi"] - a["phi"]) * 3
+                + abs(b["c"] - a["c"]) * 3
+                + abs(b["a"] - a["a"]) * 3
+            )
             segs.append((pi, a, b, max(0.25, d / 420)))
         if len(ks) == 1:
             segs.append((pi, ks[0], ks[0], 0.5))
@@ -168,14 +173,22 @@ class Projection:
             for (i0, i1, i2), sh in zip(tri, shade, strict=True):
                 x0, x1, x2 = px[i0], px[i1], px[i2]
                 y0, y1, y2 = py[i0], py[i1], py[i2]
-                xmin, xmax = int(max(0, np.floor(min(x0, x1, x2)))), int(min(width - 1, np.ceil(max(x0, x1, x2))))
-                ymin, ymax = int(max(0, np.floor(min(y0, y1, y2)))), int(min(height - 1, np.ceil(max(y0, y1, y2))))
+                xmin, xmax = (
+                    int(max(0, np.floor(min(x0, x1, x2)))),
+                    int(min(width - 1, np.ceil(max(x0, x1, x2)))),
+                )
+                ymin, ymax = (
+                    int(max(0, np.floor(min(y0, y1, y2)))),
+                    int(min(height - 1, np.ceil(max(y0, y1, y2)))),
+                )
                 if xmin > xmax or ymin > ymax:
                     continue
                 det = (x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0)
                 if abs(det) < 1e-9:
                     continue
-                gx, gy = np.meshgrid(np.arange(xmin, xmax + 1) + 0.5, np.arange(ymin, ymax + 1) + 0.5)
+                gx, gy = np.meshgrid(
+                    np.arange(xmin, xmax + 1) + 0.5, np.arange(ymin, ymax + 1) + 0.5
+                )
                 w1 = ((gx - x0) * (y2 - y0) - (x2 - x0) * (gy - y0)) / det
                 w2 = ((x1 - x0) * (gy - y0) - (gx - x0) * (y1 - y0)) / det
                 w0 = 1 - w1 - w2
@@ -183,10 +196,10 @@ class Projection:
                 if not inside.any():
                     continue
                 depth = w0 * pz[i0] + w1 * pz[i1] + w2 * pz[i2]
-                zs = zbuf[ymin:ymax + 1, xmin:xmax + 1]
+                zs = zbuf[ymin : ymax + 1, xmin : xmax + 1]
                 win = inside & (depth > zs)
                 zs[win] = depth[win]
-                img[ymin:ymax + 1, xmin:xmax + 1][win] = color * sh
+                img[ymin : ymax + 1, xmin : xmax + 1][win] = color * sh
         return img
 
 
@@ -248,7 +261,11 @@ def animation(size, n_frames, width, height):
     m = Machine(RADII[size], load=DEMO_LOAD)
     scn = scene(m)
     group_of = {name: g for g, names in scn["groups"].items() for name in names}
-    rest = {name: mesh(solid, name, 1.5, 0.6) for name, solid in rest_parts(m).items() if name in group_of}
+    rest = {
+        name: mesh(solid, name, 1.5, 0.6)
+        for name, solid in rest_parts(m).items()
+        if name in group_of
+    }
     cycle = [{"keyframes": ks, "before": p["before"]} for p, ks in K.full_cycle(RADII[size])]
     segs = timeline(cycle)
     total = sum(d for _, _, _, d in segs)
@@ -257,8 +274,11 @@ def animation(size, n_frames, width, height):
     def frame_meshes(time):
         pi, s = state_at(segs, time)
         vis = cycle[pi]["before"]
-        return [(place(group_of[name], v, s, scn), f, col)
-                for name, (v, f, col) in rest.items() if visible(name, vis, size, scn)]
+        return [
+            (place(group_of[name], v, s, scn), f, col)
+            for name, (v, f, col) in rest.items()
+            if visible(name, vis, size, scn)
+        ]
 
     allv = np.vstack([v for tm in times[:: max(1, n_frames // 12)] for v, _, _ in frame_meshes(tm)])
     proj = Projection(*ANIMATION_VIEW, allv, width, height)
@@ -268,13 +288,21 @@ def animation(size, n_frames, width, height):
         print(f'{size}" frame {i + 1}/{n_frames}', flush=True)
     out = OUT / f"cycle-{size}.png"
     write_apng(out, frames, total / n_frames)
-    print("wrote", out, f"{out.stat().st_size // 1024} kB, {n_frames} frames, {total:.0f} s of cycle")
+    print(
+        "wrote", out, f"{out.stat().st_size // 1024} kB, {n_frames} frames, {total:.0f} s of cycle"
+    )
 
 
 def main():
     ap = argparse.ArgumentParser(description="render views of the machine from the CAD")
-    ap.add_argument("views", nargs="*", help="still views to render (default: all); with --animate, record sizes")
-    ap.add_argument("--animate", action="store_true", help="render the cycle as an animated PNG per record size")
+    ap.add_argument(
+        "views",
+        nargs="*",
+        help="still views to render (default: all); with --animate, record sizes",
+    )
+    ap.add_argument(
+        "--animate", action="store_true", help="render the cycle as an animated PNG per record size"
+    )
     ap.add_argument("--frames", type=int, default=72)
     ap.add_argument("--width", type=int, default=None)
     args = ap.parse_args()

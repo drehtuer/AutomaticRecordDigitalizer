@@ -7,6 +7,7 @@ a (tonearm azimuth, degrees), l (cue lift 0/1), c (carousel angle, degrees).
 The planner produces keyframe lists exactly like the concept model's: retreat, raise, ordered
 horizontal moves, lower, approach, with special plans for the station and the tonearm steps.
 """
+
 from math import cos, radians, sin
 
 from . import params as P
@@ -53,10 +54,14 @@ def pick_cup(r=P.RECORD_12_R):
 
 
 PICK_CUP = pick_cup()
-PLATTER_REC_Z = platter_top_z() + 3.0 + P.RECORD_T / 2            # released 3 mm above the mat
+PLATTER_REC_Z = platter_top_z() + 3.0 + P.RECORD_T / 2  # released 3 mm above the mat
 PLACE_CUP = (P.DECK_SPINDLE_X, P.DECK_SPINDLE_Y, PLATTER_REC_Z + P.RECORD_T / 2 + P.CUP_H / 2)
-RING_TOP = P.ST_Z + P.ST_RING_TUBE + P.ST_PAD                        # the record rests on the O-ring, not the print
-STATION_CUP = (P.ST_X, P.ST_Y, RING_TOP - P.CUP_H / 2)             # cup up; the held record's underside sits CUP_H/2 above the cup point, so it meets the ring top exactly when set down
+RING_TOP = P.ST_Z + P.ST_RING_TUBE + P.ST_PAD  # the record rests on the O-ring, not the print
+STATION_CUP = (
+    P.ST_X,
+    P.ST_Y,
+    RING_TOP - P.CUP_H / 2,
+)  # cup up; the held record's underside sits CUP_H/2 above the cup point, so it meets the ring top exactly when set down
 RING_REC_Z = RING_TOP + P.RECORD_T / 2
 REGRIP_CUP = (P.ST_X, P.ST_Y, RING_REC_Z + P.RECORD_T / 2 + P.CUP_H / 2)
 PARK = {"x": 200.0, "y": -220.0, "z": TRAVEL, "phi": 180.0}
@@ -71,40 +76,141 @@ def poses(r=P.RECORD_12_R):
     the size; the platter and the ring rest take every record at its centre."""
     pc = pick_cup(r)
     return [
-        {"id": "pick", "name": "Pick from carousel", "car": lambda: carriage_for_cup(*pc, 0.0),
-         "approach": (0, 8, 0), "before": visible(False, True, False, False), "after": visible(True, False, False, False), "spin": False},
-        {"id": "place", "name": "Place side A", "car": lambda: carriage_for_cup(*PLACE_CUP, 90.0),
-         "before": visible(True, False, False, False), "spin": False},
-        {"id": "liftarm", "name": "Lift arm, engage fork", "car": lambda: fork_on("rest"), "approach": (0, 0, 40),
-         "before": visible(False, False, True, False), "arm": ("rest", 1), "spin": False, "plan": "liftarm"},
-        {"id": "toleadin", "name": "Carry arm to lead-in", "car": lambda: fork_on("leadin"),
-         "before": visible(False, False, True, False), "arm": ("leadin", 1), "spin": False, "plan": "direct"},
-        {"id": "drop", "name": "Lower needle, start", "car": lambda: {**fork_on("leadin"), "z": fork_on("leadin")["z"] + 80},
-         "before": visible(False, False, True, False), "arm": ("leadin", 0), "spin": True, "plan": "drop"},
-        {"id": "runout", "name": "Run-out: stop, lift, find arm", "car": lambda: fork_on("runout"), "approach": (0, 0, 40),
-         "before": visible(False, False, True, False), "arm": ("runout", 1), "spin": False, "plan": "runout"},
-        {"id": "torest", "name": "Carry arm to rest, lower", "car": lambda: {**fork_on("rest"), "z": fork_on("rest")["z"] + 80},
-         "before": visible(False, False, True, False), "arm": ("rest", 0), "spin": False, "plan": "torest"},
-        {"id": "lift", "name": "Lift record off the platter", "car": lambda: carriage_for_cup(*PLACE_CUP, 90.0),
-         "before": visible(False, False, True, False), "after": visible(True, False, False, False), "spin": False},
-        {"id": "station", "name": "Carry to station, B up", "car": lambda: carriage_for_cup(*STATION_CUP, -90.0),
-         "before": visible(True, False, False, False), "spin": False, "plan": "station"},
-        {"id": "release", "name": "Release & withdraw", "car": lambda: carriage_for_cup(P.ST_X, P.ST_Y, P.ST_Z - 60.0, -90.0),
-         "before": visible(False, False, False, True), "spin": False, "plan": "direct"},
-        {"id": "regrip", "name": "Re-grip from above", "car": lambda: carriage_for_cup(*REGRIP_CUP, 90.0), "approach": (0, 0, 30),
-         "before": visible(False, False, False, True), "after": visible(True, False, False, False), "spin": False, "plan": "regrip"},
-        {"id": "placeB", "name": "Place side B", "car": lambda: carriage_for_cup(*PLACE_CUP, 90.0),
-         "before": visible(True, False, False, False), "spin": False},
-        {"id": "return", "name": "Return to its slot", "car": lambda: carriage_for_cup(*pc, 0.0),
-         "before": visible(True, False, False, False), "after": visible(False, True, False, False), "retreat": (0, 8, 0), "spin": False},
-        {"id": "index", "name": "Index carousel", "car": lambda: {"x": 200.0, "y": 30.0, "z": TRAVEL, "phi": 0.0},
-         "carousel": 360.0 / P.CAR_SLOTS, "before": visible(False, True, False, False), "spin": False},
+        {
+            "id": "pick",
+            "name": "Pick from carousel",
+            "car": lambda: carriage_for_cup(*pc, 0.0),
+            "approach": (0, 8, 0),
+            "before": visible(False, True, False, False),
+            "after": visible(True, False, False, False),
+            "spin": False,
+        },
+        {
+            "id": "place",
+            "name": "Place side A",
+            "car": lambda: carriage_for_cup(*PLACE_CUP, 90.0),
+            "before": visible(True, False, False, False),
+            "spin": False,
+        },
+        {
+            "id": "liftarm",
+            "name": "Lift arm, engage fork",
+            "car": lambda: fork_on("rest"),
+            "approach": (0, 0, 40),
+            "before": visible(False, False, True, False),
+            "arm": ("rest", 1),
+            "spin": False,
+            "plan": "liftarm",
+        },
+        {
+            "id": "toleadin",
+            "name": "Carry arm to lead-in",
+            "car": lambda: fork_on("leadin"),
+            "before": visible(False, False, True, False),
+            "arm": ("leadin", 1),
+            "spin": False,
+            "plan": "direct",
+        },
+        {
+            "id": "drop",
+            "name": "Lower needle, start",
+            "car": lambda: {**fork_on("leadin"), "z": fork_on("leadin")["z"] + 80},
+            "before": visible(False, False, True, False),
+            "arm": ("leadin", 0),
+            "spin": True,
+            "plan": "drop",
+        },
+        {
+            "id": "runout",
+            "name": "Run-out: stop, lift, find arm",
+            "car": lambda: fork_on("runout"),
+            "approach": (0, 0, 40),
+            "before": visible(False, False, True, False),
+            "arm": ("runout", 1),
+            "spin": False,
+            "plan": "runout",
+        },
+        {
+            "id": "torest",
+            "name": "Carry arm to rest, lower",
+            "car": lambda: {**fork_on("rest"), "z": fork_on("rest")["z"] + 80},
+            "before": visible(False, False, True, False),
+            "arm": ("rest", 0),
+            "spin": False,
+            "plan": "torest",
+        },
+        {
+            "id": "lift",
+            "name": "Lift record off the platter",
+            "car": lambda: carriage_for_cup(*PLACE_CUP, 90.0),
+            "before": visible(False, False, True, False),
+            "after": visible(True, False, False, False),
+            "spin": False,
+        },
+        {
+            "id": "station",
+            "name": "Carry to station, B up",
+            "car": lambda: carriage_for_cup(*STATION_CUP, -90.0),
+            "before": visible(True, False, False, False),
+            "spin": False,
+            "plan": "station",
+        },
+        {
+            "id": "release",
+            "name": "Release & withdraw",
+            "car": lambda: carriage_for_cup(P.ST_X, P.ST_Y, P.ST_Z - 60.0, -90.0),
+            "before": visible(False, False, False, True),
+            "spin": False,
+            "plan": "direct",
+        },
+        {
+            "id": "regrip",
+            "name": "Re-grip from above",
+            "car": lambda: carriage_for_cup(*REGRIP_CUP, 90.0),
+            "approach": (0, 0, 30),
+            "before": visible(False, False, False, True),
+            "after": visible(True, False, False, False),
+            "spin": False,
+            "plan": "regrip",
+        },
+        {
+            "id": "placeB",
+            "name": "Place side B",
+            "car": lambda: carriage_for_cup(*PLACE_CUP, 90.0),
+            "before": visible(True, False, False, False),
+            "spin": False,
+        },
+        {
+            "id": "return",
+            "name": "Return to its slot",
+            "car": lambda: carriage_for_cup(*pc, 0.0),
+            "before": visible(True, False, False, False),
+            "after": visible(False, True, False, False),
+            "retreat": (0, 8, 0),
+            "spin": False,
+        },
+        {
+            "id": "index",
+            "name": "Index carousel",
+            "car": lambda: {"x": 200.0, "y": 30.0, "z": TRAVEL, "phi": 0.0},
+            "carousel": 360.0 / P.CAR_SLOTS,
+            "before": visible(False, True, False, False),
+            "spin": False,
+        },
     ]
 
 
 POSES = poses()
 
-HOME = {"x": 200.0, "y": 30.0, "z": TRAVEL, "phi": 0.0, "a": P.ARM_ANGLE["rest"], "l": 0.0, "c": 0.0}
+HOME = {
+    "x": 200.0,
+    "y": 30.0,
+    "z": TRAVEL,
+    "phi": 0.0,
+    "a": P.ARM_ANGLE["rest"],
+    "l": 0.0,
+    "c": 0.0,
+}
 
 
 def _push(keys, state, **changes):
@@ -120,11 +226,11 @@ def default_plan(f, g, retreat=None, approach=None):
     if retreat:
         s = _push(keys, s, x=f["x"] + retreat[0], y=f["y"] + retreat[1], z=f["z"] + retreat[2])
     s = _push(keys, s, z=max(TRAVEL, s["z"], g["z"] + a[2]))
-    if g["x"] > f["x"] + 10:          # leaving the carousel: X, then Y, then wrist
+    if g["x"] > f["x"] + 10:  # leaving the carousel: X, then Y, then wrist
         s = _push(keys, s, x=g["x"] + a[0])
         s = _push(keys, s, y=g["y"] + a[1])
         s = _push(keys, s, phi=g["phi"], c=g["c"], a=g["a"], l=g["l"])
-    else:                             # towards it: wrist, then Y, then X
+    else:  # towards it: wrist, then Y, then X
         s = _push(keys, s, phi=g["phi"], c=g["c"], a=g["a"], l=g["l"])
         s = _push(keys, s, y=g["y"] + a[1])
         s = _push(keys, s, x=g["x"] + a[0])
@@ -198,12 +304,23 @@ if __name__ == "__main__":
     import argparse
     import json
     import sys
-    ap = argparse.ArgumentParser(description="print the cycle's keyframes as JSON, keyed by record size")
+
+    ap = argparse.ArgumentParser(
+        description="print the cycle's keyframes as JSON, keyed by record size"
+    )
     ap.add_argument("--size", choices=sorted(RADII), help="one size only, as a bare list of poses")
 
     def poses_json(r):
-        return [{"id": p["id"], "name": p["name"], "keyframes": ks, "before": p["before"], "after": p.get("after")}
-                for p, ks in full_cycle(r)]
+        return [
+            {
+                "id": p["id"],
+                "name": p["name"],
+                "keyframes": ks,
+                "before": p["before"],
+                "after": p.get("after"),
+            }
+            for p, ks in full_cycle(r)
+        ]
 
     size = ap.parse_args().size
     out = poses_json(RADII[size]) if size else {sz: poses_json(r) for sz, r in RADII.items()}

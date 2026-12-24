@@ -7,7 +7,7 @@ Three ways to order the same machine, and a fourth sheet for what a local Baumar
 Prices drift — re-check before ordering. Lines marked ESTIMATE could not be fetched. Reichelt blocked automated access on the re-check, so its lines still carry 10 September prices.
 
 | Route | Parts | Shipping | Delivered |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | [Cheapest per item](#cheapest-per-item) | 492,87 | 35,07 | **527,94** |
 | [Fewest suppliers](#fewest-suppliers) | 329,25 | 22,17 | **351,42** |
 | [Donor printer route](#donor-printer-route) - **the build** | 55,00 | 0,00 | **55,00** |
@@ -26,7 +26,7 @@ What the build (the donor route) has received and what is still open. Each recei
 ### Received
 
 | Supplier | Invoice | Date | What came | Paid € incl. shipping | Listed € incl. shipping |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | Conrad | 9790625168 | 07.10.2026 | heat gun, active USB repeater, LifYY 4-core 7 m and 3-core 15 m (note 16) | 113,86 for the four lines kept | 93,86 |
 | cnc-zubehoer | 96596 | 07.10.2026 | three 1 m cable chains 10x20 | 22,73 | 22,73 |
 | welectron | RE244121 | 07.10.2026 | two 15-pin 50 cm FPC ribbons | 5,80 | 5,80 |
@@ -45,7 +45,7 @@ The three October 12/15 orders came to 288,78 € against 289,67 € listed; wit
 ### Still open
 
 | What | Where | € | State |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Checking the Ender 3 V2: board CHECKED 18.10.2026 - a 32-bit Creality 4.2.2 with an STM32F103, so it runs Klipper and the Octopus stays off the list. RUN 19.10.2026: all its motors work, it homes and calibrates correctly, and its USB port is micro-B. Still to do before stripping it: read the driver type (the letter next to the SD slot or the marking on the driver chips; the documents assume TMC2208) before setting the Vrefs, count the V-wheels (12 needed) and eccentrics (6). Until then the rows marked "from donor printer" - X/Y/Z steppers, 24 V supply, two pulleys and two idlers, wheels, Z coupler, end-stops, corner brackets, 4.2.x board - are on hand, the board, the steppers and the end-stops confirmed, the rest unverified | on the bench | - | board checked and run, the rest not yet |
 | The second MDF piece: the receipt says 680 x 880 mm, the carousel needs 860 x 860 for the O 860 disc. Measure it; if it is 680, have a 860 x 860 piece cut (about 15,50 € at 20,95 €/m2) | on the bench | 0 - 15,50 | to check |
 | The rest of the Hornbach sheet: steel angle 25 x 25 x 3, feet, cork sheet, sandpaper, cork block, cable ties, adhesive mounts, Velcro, fabric tape | Hornbach Markt | **46,62** | not bought |
@@ -57,7 +57,7 @@ The three October 12/15 orders came to 288,78 € against 289,67 € listed; wit
 Sourced from German shops, delivered to Germany. Prices incl. 19% VAT, verified 10 September 2026, re-verified 3 October 2026. Source BOM: github.com/drehtuer/AutomaticRecordDigitalizer/blob/main/docs/04-bill-of-materials.md
 
 | Group | Part | Qty | Unit € | Line € | Supplier | Note |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | Frame | [Aluprofil 2040 V-Slot Nut 6 black, cut 1290 mm (12,90 €/m)](https://shop.bohrers.de/V-Slot-2040-Zuschnitt.html) | — | — | 0,00 | ALREADY OWNED | RECEIVED 17.10.2026 from Dold Mechatronik (invoice R2026-147048 of 15.10.2026), paid 18,33 € each, 36,66 € for the two 1290 mm cuts (listed 18,56 €) - now on hand. LENGTH 12.10.2026: 1290 mm, the CAD's exact length, not 1300. verified 03.10.2026; X beams. 1300 mm needs the extended-length option in the configurator and the cut fee is charged on top - the cart shows the final figure |
 | Frame | [Aluprofil 2040 V-Slot Nut 6 black, cut 940 mm (cross beam)](https://shop.bohrers.de/V-Slot-2040-Zuschnitt.html) | — | — | 0,00 | ALREADY OWNED | RECEIVED 17.10.2026 from Dold Mechatronik (invoice R2026-147048 of 15.10.2026), paid 13,66 € as listed - now on hand. verified 03.10.2026; docs/04 wants 940 mm, the list had 800 - corrected |
 | Frame | [V-Slot 2020 profile, black, 1 m (end tie, cut to 880 mm)](https://www.roboter-bausatz.de/p/v-slot-aluminiumprofil-2020-1-meter-schwarz) | — | — | 0,00 | ALREADY OWNED | RECEIVED 17.10.2026 from Dold Mechatronik (invoice R2026-147048 of 15.10.2026), bought as Dold's 880 mm 2020 cut, 7,54 €, instead of this 1 m length - now on hand. verified 03.10.2026; docs/04 wants 880 mm, the list had 800 - a 1 m length still covers it |
@@ -133,7 +133,7 @@ Totals for this route, still to buy as of 17.10.2026: parts 492,87 €, shipping
 ### Shipping
 
 | Supplier | Order value € | Shipping € | Rule |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | shop.bohrers.de | 39,00 | 12,90 | Estimate; only the MGN12 rail and carriage are left here since 17.10.2026 - the profiles came from Dold. The 800 mm rail may go as an ordinary parcel; the cart shows the final figure |
 | roboter-bausatz.de | 141,04 | 0,00 | Free from 99 € gross - reached |
 | 3djake.de | 65,99 | 0,00 | Free from 52,90 € - reached with the Octopus alone (5,79 € below that) |
@@ -171,7 +171,7 @@ Totals for this route, still to buy as of 17.10.2026: parts 492,87 €, shipping
 Same build, consolidated into 8 orders instead of 14. Prices incl. 19% VAT, verified 10 September 2026, re-verified 3 October 2026.
 
 | Group | Part | Qty | Unit € | Line € | Supplier | Note |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | Frame | [Aluprofil 20x40 V-Typ Nut 6, cut 1290 mm (14,00 €/m + 0,50 € cut; the CAD's exact length)](https://www.dold-mechatronik.de/Aluminiumprofil-20x40-V-Typ-Nut-6-062kg-m-Zuschnitt-50-6000mm) | — | — | 0,00 | ALREADY OWNED | RECEIVED 17.10.2026 from Dold Mechatronik (invoice R2026-147048 of 15.10.2026), paid 18,33 € each, 36,66 € for the two 1290 mm cuts (listed 18,56 €) - now on hand. LENGTH 12.10.2026: 1290 mm, not 1300 - Dold cuts to the millimetre (checked in Chrome: 'Länge in mm, zwischen 50 und 6000', 14,00 €/m + 0,50 € cut, 4-5 working days), and 1290 is what cad/params.py draws (BEAM_X0 -300 to BEAM_X1 990) and docs/08 bolts on; nothing to trim at home. verified 10.09.2026; price basis €/m + cut fee confirmed on page |
 | Frame | [Aluprofil 20x40 V-Typ Nut 6, cut 940 mm (cross beam)](https://www.dold-mechatronik.de/Aluminiumprofil-20x40-V-Typ-Nut-6-062kg-m-Zuschnitt-50-6000mm) | — | — | 0,00 | ALREADY OWNED | RECEIVED 17.10.2026 from Dold Mechatronik (invoice R2026-147048 of 15.10.2026), paid 13,66 € as listed - now on hand. verified 03.10.2026; docs/04 wants 940 mm, the list had 800 - corrected |
 | Frame | [Aluprofil 20x20 V-Typ Nut 6, cut 880 mm (8,00 €/m + 0,50 € cut)](https://www.dold-mechatronik.de/Aluminiumprofil-20x20-V-Typ-Nut-6-044kg-m-Zuschnitt-50-6000mm) | — | — | 0,00 | ALREADY OWNED | RECEIVED 17.10.2026 from Dold Mechatronik (invoice R2026-147048 of 15.10.2026), paid 7,54 € as listed - now on hand. verified 03.10.2026; docs/04 wants 880 mm, the list had 800 - corrected |
@@ -247,7 +247,7 @@ Totals for this route, still to buy as of 17.10.2026: parts 329,25 €, shipping
 ### Shipping
 
 | Supplier | Order value € | Shipping € | Rule |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | dold-mechatronik.de | 35,80 | 6,90 | DHL up to 1 m, <=2 kg: 6,90 €, as on sheet 1 - the long profiles were received 17.10.2026, so the 12,90 € DPD long-goods rate no longer applies |
 | roboter-bausatz.de | 125,48 | 0,00 | Free from 99 € gross - reached |
 | 3djake.de | 65,99 | 0,00 | Free from 52,90 € - reached with the Octopus alone |
@@ -282,7 +282,7 @@ Totals for this route, still to buy as of 17.10.2026: parts 329,25 €, shipping
 **The build.** A used 3D printer supplies the motion hardware; its Creality board plus a Pi Pico and one TMC2209 replace the Octopus. Prices incl. 19% VAT, verified 10 September 2026, re-verified 3 October 2026, every link opened and the prices re-read in Chrome on 12 October 2026 (note 19). The donor, an Ender 3 V2, was bought on 6 October 2026 for 55 €, and on 11 October every row was checked against what that machine contains (note 17).
 
 | Group | Part | Qty | Unit € | Line € | Supplier | Note |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | Donor | Creality Ender 3 V2, used, as donor | 1 | 55,00 | 55,00 | BOUGHT (eBay) | ARRIVED by 17.10.2026. BOARD CHECKED 18.10.2026: Creality 4.2.2 with an STM32F103 - Klipper runs on it and the Octopus is not needed; build Klipper for the STM32F103 with the 28KiB bootloader and serial on USART1 (PA10/PA9): the board's micro-USB port is a CH340 USB-serial bridge to that UART, so the board shows up as /dev/ttyUSB0 rather than as a native USB device. RUN 19.10.2026: all its motors work and it homes and calibrates correctly, so the X, Y and Z steppers, the spare extruder motor and the three end-stops are good; its USB port is micro-B, as the two leads assume. The driver type and the wheel count below are still open. BOUGHT 06.10.2026 on eBay for 55,00 € incl. delivery, arriving the week of 12.10. What the build takes from it: the X, Y and Z steppers (the extruder motor is a spare), the 24 V 350 W supply, the two 20T motor pulleys and two idlers, the X and Y belts only as spares (too short, see the belt row), the Delrin V-wheels with their eccentrics, the 5 -> 8 mm Z coupler, the three end-stops with their leads, the frame's inside corner brackets, M3/M4/M5 fasteners, and the 32-bit 4.2.2 or 4.2.7 board, which runs X, Y, Z and the wrist under Klipper over its micro-USB port. On arrival: run it once before stripping, note the board version and the MCU marking (STM32F103 or a GD32 clone, which needs different Klipper build options), count wheels (12 needed) and eccentrics (6) |
 | Frame | [Aluprofil 20x40 V-Typ Nut 6, cut 1290 mm (X beams, the CAD's exact length - too long for any donor)](https://www.dold-mechatronik.de/Aluminiumprofil-20x40-V-Typ-Nut-6-062kg-m-Zuschnitt-50-6000mm) | — | — | 0,00 | ALREADY OWNED | RECEIVED 17.10.2026 from Dold Mechatronik (invoice R2026-147048 of 15.10.2026), paid 18,33 € each, 36,66 € for the two 1290 mm cuts (listed 18,56 €) - now on hand. LENGTH 12.10.2026: 1290 mm, not 1300 - Dold cuts to the millimetre (checked in Chrome: 'Länge in mm, zwischen 50 und 6000', 14,00 €/m + 0,50 € cut, 4-5 working days), and 1290 is what cad/params.py draws (BEAM_X0 -300 to BEAM_X1 990) and docs/08 bolts on; nothing to trim at home. verified 10.09.2026 |
 | Frame | [Aluprofil 20x40 V-Typ Nut 6, cut 940 mm (cross beam)](https://www.dold-mechatronik.de/Aluminiumprofil-20x40-V-Typ-Nut-6-062kg-m-Zuschnitt-50-6000mm) | — | — | 0,00 | ALREADY OWNED | RECEIVED 17.10.2026 from Dold Mechatronik (invoice R2026-147048 of 15.10.2026), paid 13,66 € as listed - now on hand. verified 03.10.2026; 940 mm per docs/04 (list had 800). No donor extrusion reaches 940 mm |
@@ -363,7 +363,7 @@ Totals for this route, still to buy as of 17.10.2026: parts 55,00 €, shipping 
 ### Shipping
 
 | Supplier | Order value € | Shipping € | Rule |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | BOUGHT (eBay) | 55,00 | 0,00 | Ender 3 V2 bought 06.10.2026, delivery included in the price; arrived by 17.10.2026 |
 
 ### Notes
@@ -397,7 +397,7 @@ Totals for this route, still to buy as of 17.10.2026: parts 55,00 €, shipping 
 Plywood, glue, screws, feet, cork, sandpaper, cable ties and tape: what the assembly instructions leave to a local shop. hornbach.de prices, 2-4 October 2026, incl. 19% VAT, local pickup. Applies on top of every route.
 
 | Group | Part | Qty | Unit € | Line € | Supplier | Note |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | Panels | [OSB3 Platte 2500 x 1250 x 18 mm stumpfe Kante ungeschliffen - the three frame panels; sheet 1: both side panels 1210x830, sheet 2: the end panel 842x830](https://www.hornbach.de/p/osb-3-platte-2500-x-1250-x-18-mm/3397986/) | — | — | 0,00 | ALREADY OWNED | RECEIVED 16.10.2026 at Hornbach München-Freiham (receipt 7450 of 16.10.2026), bought cut to size and charged by area at 15,95 €/m2 instead of as two whole sheets: 2x 1210 x 830 (1,004 m2 each, 32,04 €) and 1x 842 x 830 (0,699 m2, 11,15 €), 43,19 € against 62,18 € listed, no separate Zuschnitt fee. Buying by area means there is no ~1.1 m2 offcut for the deck stop, feet and test pieces this note counted on - now on hand. verified 04.10.2026 at hornbach.de; art. 3397986, IN STOCK (61 at the Markt). DECIDED 04.10.2026: replaces the birch multiplex 3000x1500 at 222,80 € (store order, 4-5 weeks) - 160,62 € less. Have the Markt cut the three rectangles (Zuschnitt, fee per the Markt price list, not in this total): nothing larger than 1210x830 goes in the car. The second sheet leaves about 1.1 m2 of offcut for the deck stop, feet and test pieces. Steel takes the loads OSB handles badly - see the four metal rows below and note 6 |
 | Discs | [MDF-Platte E1 2440 x 1220 x 18 mm - the two carousel discs (O 860 and O 880 side by side)](https://www.hornbach.de/p/mdf-platte-e1-2440-x-1220-x-18-mm/3809826/) | — | — | 0,00 | ALREADY OWNED | RECEIVED 16.10.2026 at Hornbach München-Freiham (receipt 7450 of 16.10.2026), bought cut to size and charged by area at 20,95 €/m2: 880 x 880 (0,774 m2, 16,22 €) and 680 x 880 (0,598 m2, 12,54 €), 28,76 € against 49,95 € listed. CHECK THE SECOND PIECE: this row wants 880 x 880 and 860 x 860 for the O 880 and O 860 discs, and a 680 mm wide piece cannot give a O 860 disc - either the cut went wrong, or the receipt is right and the disc needs a new piece - now on hand. verified 03.10.2026 at hornbach.de; art. 3809826, IN STOCK and online-orderable. Have the Markt cut it into two squares, 880x880 and 860x860 - the circles are jigsaw work at home. 880 is wider than the 830 panels, so check that a square that size fits the car. Replaces the 2800x2070 MDF roh at 97,25 € (store order): both discs fit the smaller sheet with 700 mm to spare, so this is a straight 47,30 € saving. The discs need flatness, not stiffness - MDF is the right material here |
 | Glue | [Ponal Holzleim wasserfest (D3), 225 g](https://hornbach.de/p/ponal-holzleim-wasserfest-225-g/2540387) | — | — | 0,00 | ALREADY OWNED | RECEIVED 15.10.2026 at Hornbach München-Freiham (receipt 5138 of 15.10.2026): bought Ponal Classic Holzleim 120 g, D2 (art. 2540321, EAN 4015000088732, 4,69 €), not the listed wasserfest D3 225 g at 8,15 €. D2 is fine for a frame that stays indoors, which this one does; 120 g is less glue than 225 g, so buy a second bottle if the panel joints run it dry. SECOND BOTTLE BOUGHT 17.10.2026 at Pasinger Baumarkt (Beleg 2782741), the same Ponal Classic 120 g at 7,99 €: 240 g on hand against 225 g listed. verified 02.10.2026 at hornbach.de; the frame is a glued box, the screws are clamps |
@@ -425,7 +425,7 @@ Totals for this route, still to buy as of 17.10.2026: parts 46,62 €, shipping 
 ### Shipping
 
 | Supplier | Order value € | Shipping € | Rule |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | hornbach.de (Markt) | 46,62 | 0,00 | Local pickup at the Markt. Everything left is shelf stock; the sheet materials are bought |
 
 ### Notes

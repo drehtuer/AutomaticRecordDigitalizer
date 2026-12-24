@@ -9,7 +9,7 @@ Read `07-status-and-next-steps.md` first. It front-loads the things that can sti
 Nothing in this table is still to buy. Everything in it has a place in the build; what arrived from the October orders is listed in `07-status-and-next-steps.md`.
 
 | Item | Goes | Notes |
-|---|---|---|
+| --- | --- | --- |
 | Omnitronic DD 3120 turntable | On the bench under the deck end of the frame | Swap the felt slipmat for rubber or cork before the first record. The Stanton T.92 USB stays a spare and is not used |
 | Ortofon DJ S cartridge | On the deck's headshell | Spherical, tracks at about 3 g; the right stylus for commissioning |
 | Focusrite Scarlett | Beside the deck | USB to the powered hub, not to the Pi. The deck's line output feeds it; the Scarlett has no phono input |
@@ -30,7 +30,7 @@ Nothing in this table is still to buy. Everything in it has a place in the build
 The panels are 18 mm OSB 3 and the two carousel discs 18 mm MDF, which is flat and cheap and carries under 5 kg of records. OSB is stiff enough for the box but weak at its edges and under screws that come out again, so steel and T-nuts take those jobs; see the frame step and `05-design-decisions.md`. None of the cuts needs to be better than a few millimetres — every position that matters is carried by a printed or bought part that registers to the wood — but the carousel disc wants to be flat, so take it from the middle of a sheet, not an edge that has been standing in a corner.
 
 | Piece | Size (mm) | Qty | Cut-outs |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Side panel | 1210 × 830 | 2 | Two windows, each about 420 × 570, leaving a 120 mm strip along the bottom, a 140 mm strip along the top, 120 mm posts at both ends and one at 380 mm from the carousel end |
 | End panel | 842 × 830 | 1 | One window about 620 × 570, same strips, 120 mm posts at both sides. 842 is the width between the side panels' inner faces; it sits between them, at the deck end |
 | Carousel disc | Ø 860 | 1 | Ø 26 hole at the centre for the stub shaft bore of the printed hub. Cut with a jigsaw against a trammel; rough is fine, the printed hub and combs carry the geometry |
@@ -67,7 +67,7 @@ Tools, if they are not there already: a jigsaw with a wood blade, a cordless dri
 PETG unless marked TPU. The CAD marks which parts have their functional features and which are still envelopes to be detailed as the build reaches them; do not print an envelope. Print the geometry-deciding parts first, as `07-status-and-next-steps.md` says: the fork, the cup bracket and three combs with a hub, before any frame exists.
 
 | Assembly | Part | Qty | Material | In the CAD |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | Carousel | Centre hub, 24 comb sockets and the 25 mm shaft bore | 1 | PETG | Print-ready |
 | Carousel | Slot comb: the 5 mm locating slot on a V floor, 5° each way, apex 260 mm from the axis | 24 | PETG | Print-ready |
 | Carousel | GT2 tooth-ring segment, dovetailed, 45° each | 8 | PETG | Envelope |
@@ -184,7 +184,7 @@ Wire the X, Y and Z steppers and the wrist's geared motor to the Creality board'
 Three cable chains, 10 × 20 mm, R28, not two: the concept drew one along the X beam and one along the column and forgot that the Y carriage moves 625 mm along the cross beam. The chain lengths below are half the travel plus the bend allowance plus 150 mm for the mounts, rounded up; the 3 m bought covers all three with a metre spare.
 
 | Chain | Runs along | Travel it covers | Length |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | X | A trough on the rear panel's outer face just under the X beam, fixed end at mid-travel | 857 mm | 700 mm |
 | Y | The −X side of the cross beam, fixed end at the rear X plate | 625 mm | 600 mm |
 | Z | Standing above the guide block on the −X side of the column, fixed end on the block, moving end on a post on the column top | up to 600 mm | 600 mm |
@@ -198,7 +198,7 @@ Everything to the gantry leaves the controller group on the outside of the rear 
 **Cable lengths.** Each length is the routed path from where the cable starts — the controller group for anything Klipper drives or reads, the Pi group for anything the Pi drives or reads, the pump for the hose — to the device, with 15 % added and rounded up to the next 10 cm. The rule is that a cable which turns out too long is fixed with a cable tie and a cable which turns out too short is a new cable, so every number here errs long, and the loop that results is dressed into the chain. Where the bill of materials already names a length, the verdict says whether it reaches.
 
 | Cable | Route | Buy | In the BOM | Verdict |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | Vacuum hose, pump to cup, 6 × 4 PU | Pump, along the rear panel to the chain anchor, X, Y and Z chains, arm to the cup neck, plus plumbing at the pump | 4.5 m | 7 m | Reaches |
 | Tube stub, valve tee to the MPRLS at the Pi | Along the outside of the rear panel and round the corner | 2.1 m | in the 7 m | Reaches: 6.6 m of the 7 used |
 | Wrist camera USB, C270 | Pi group's hub along the outside of both panels to the chain anchor, up the chains to the camera mount, 110 mm up the arm | 5.6 m | The C270's fixed 1.5 m | Does not reach, and past the 5 m passive USB 2.0 limit: an active 5 m repeater cable, 6.5 m in two legs with the C270's lead |
